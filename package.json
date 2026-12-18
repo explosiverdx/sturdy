@@ -2,25 +2,20 @@
   "name": "sturdy",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev": "concurrently -n api,web -c teal,blue \"npm run dev -w sturdy-backend\" \"npm run dev -w sturdy-frontend\"",
+    "build": "npm run build -w sturdy-frontend",
+    "start": "npm run start -w sturdy-backend",
+    "lint": "npm run lint -w sturdy-frontend && npm run lint -w sturdy-backend",
+    "db:migrate": "npm run db:migrate -w sturdy-backend",
+    "db:seed": "npm run db:seed -w sturdy-backend",
+    "db:studio": "npm run db:studio -w sturdy-backend"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "concurrently": "^10.1.0"
   }
 }

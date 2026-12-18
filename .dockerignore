@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.cursor
+.agents
+.claude
+.devin
+**/.env
+**/.env.*
+!**/.env.example
+*.md
+frontend/dist
+backend/dist
+**/*.log
+.DS_Store

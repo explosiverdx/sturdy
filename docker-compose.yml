@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sturdy-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sturdy_alliance
+      POSTGRES_USER: sturdy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - sturdy_pgdata:/var/lib/postgresql/data
+    # Bound to localhost only so other sites / the public internet cannot hit Postgres directly
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sturdy -d sturdy_alliance"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: sturdy-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://sturdy:${POSTGRES_PASSWORD}@db:5432/sturdy_alliance?schema=public
+    # Bound to localhost only — nginx on the host will reverse-proxy sturdyalliance.com here
+    ports:
+      - "127.0.0.1:4000:4000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+volumes:
+  sturdy_pgdata:

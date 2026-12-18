@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sturdy Alliance Website
 
-## Getting Started
+Corporate website for **Sturdy Alliance Consultant** — IT staffing, C2C/W2 recruitment, permanent hiring, and bench marketing across the USA, UK, Canada, and Gulf markets.
 
-First, run the development server:
+## Structure
+
+```text
+sturdy/
+  frontend/   React + Vite + Tailwind
+  backend/    Express API + Prisma + PostgreSQL
+```
+
+## Stack
+
+- Frontend: React, Vite, TypeScript, Tailwind CSS, React Router
+- Backend: Express, PostgreSQL, Prisma ORM
+
+## Setup
+
+1. Ensure PostgreSQL is running locally.
+2. Create the database (if needed):
+
+```bash
+createdb -U postgres sturdy_alliance
+```
+
+3. Copy environment variables:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+4. Install dependencies and prepare the database:
+
+```bash
+npm install
+npm run db:migrate
+npm run db:seed
+```
+
+5. Start both apps:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:5173](http://localhost:5173). The API runs on port 4000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Useful scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — start frontend and backend together
+- `npm run build` — production frontend build
+- `npm run start` — production API (serves `frontend/dist`)
+- `npm run db:migrate` — run Prisma migrations
+- `npm run db:seed` — seed testimonials, success stories, and jobs
+- `npm run db:studio` — open Prisma Studio
 
-## Learn More
+You can also run each package on its own:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev -w sturdy-frontend
+npm run dev -w sturdy-backend
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production / hosting (Hostinger VPS, isolated)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deploy on your existing Ubuntu VPS with Docker so other sites are untouched:
 
-## Deploy on Vercel
+- App + Postgres run in Docker (`docker-compose.yml`)
+- Containers bind to `127.0.0.1` only
+- A dedicated nginx vhost for `sturdyalliance.com` proxies to the app
+- No changes to other nginx site files
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# On the VPS after project files are in /opt/sturdy
+sudo bash deploy/install-on-vps.sh
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then point the `sturdyalliance.com` **A** record to the VPS IP (`69.62.80.160`).
+
+Health check: `GET /api/health`.
+
+## Contact
+
+- Phone: +1 861-384-1392
+- Email: info@sturdyalliance.com
+- Address: 383 Harvard St, Cambridge, MA 02138, USA
