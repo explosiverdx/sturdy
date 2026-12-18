@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #23263c;
-  --navy-deep: #1b1e30;
+  /* Matched to logo.png background (#22273b) */
+  --navy: #22273b;
+  --navy-deep: #1a1e2e;
   --navy-soft: #2c3148;
   --blue: #114b7e;
   --teal: #00d7b8;
   --teal-bright: #33e4c9;
   --teal-muted: #158090;
   --silver: #ededef;
-  --ink: #23263c;
+  --ink: #22273b;
   --muted: #4d5870;
   --line: #d5d8e0;
   --paper: #ededef;

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav, type NavItem } from "@/lib/navigation";
-import { siteConfig } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
   const path = href.split("#")[0].split("?")[0];
@@ -77,7 +76,7 @@ function MobileNav({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] bg-navy/95 backdrop-blur-md lg:hidden">
+    <div className="fixed inset-0 z-[60] bg-navy lg:hidden">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
         <span className="font-display text-lg font-bold text-white">Menu</span>
         <button
@@ -146,24 +145,16 @@ export function Header() {
     <>
       <header
         className={`sticky top-0 z-50 border-b border-white/10 transition ${
-          scrolled ? "bg-navy/90 backdrop-blur-md" : "bg-navy/80 backdrop-blur-md"
+          scrolled ? "bg-navy shadow-sm" : "bg-navy"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 lg:gap-6 lg:px-8">
-          <Link to="/" className="flex min-w-0 items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-0.5 lg:gap-6 lg:px-8 lg:py-1">
+          <Link to="/" className="flex min-w-0 shrink-0 items-center">
             <img
-              src="/logo-mark.jpg"
-              alt="Sturdy Alliance Consultant logo"
-              className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-white/10 md:h-14 md:w-14"
+              src="/logo.png"
+              alt="Sturdy Alliance Consultant"
+              className="h-20 w-auto max-w-[min(100%,280px)] object-contain object-left sm:h-24 sm:max-w-[320px] md:h-28 md:max-w-[380px]"
             />
-            <div className="min-w-0">
-              <div className="truncate font-display text-lg font-bold tracking-[0.04em] text-white md:text-xl">
-                STURDY ALLIANCE
-              </div>
-              <div className="mt-0.5 truncate text-[10px] font-semibold tracking-[0.08em] text-teal uppercase sm:tracking-[0.16em] md:text-[11px]">
-                {siteConfig.tagline}
-              </div>
-            </div>
           </Link>
 
           <button
